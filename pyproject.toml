@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-construction-risk-intelligence"
+version = "0.1.0"
+description = "Quantitative investment research platform for portfolio construction, optimization, risk analytics and backtesting."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+data = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "yfinance",
+    "duckdb",
+    "pyarrow"
+]
+analytics = [
+    "statsmodels",
+    "quantstats",
+    "PyPortfolioOpt",
+    "cvxpy"
+]
+api = [
+    "fastapi",
+    "uvicorn"
+]
+ui = [
+    "streamlit",
+    "plotly"
+]
+dev = [
+    "pytest",
+    "ruff",
+    "httpx"
+]
+
+[tool.setuptools]
+packages = [
+    "app",
+    "app.data",
+    "app.data.providers",
+    "app.portfolio",
+    "app.analytics",
+    "app.risk",
+    "app.optimization",
+    "app.backtesting",
+    "app.scenarios",
+    "app.reporting",
+    "app.api",
+    "app.api.routes",
+    "app.database"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
